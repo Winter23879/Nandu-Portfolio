@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-syne: "Syne", sans-serif;
+  --font-outfit: "Outfit", sans-serif;
+  
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-surface: #0a0a0c;
+  --color-surface-hover: #151518;
+  --color-card: #121214;
+}
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+  * {
+    @apply border-white/10;
+  }
+
+  body {
+    @apply bg-black text-white font-outfit antialiased;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    @apply fixed inset-0 z-[9999] pointer-events-none opacity-[0.04];
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    filter: contrast(150%) brightness(100%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-syne font-bold tracking-tight;
+  }
+}
+
+/* Custom Utilities for GSAP & Cinematic effects */
+.text-reveal {
+  overflow: hidden;
+}
+
+.word {
+  display: inline-block;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+}
+
+.char {
+  display: inline-block;
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl;
+}
+
+.magnetic-area {
+  @apply relative inline-block;
+}
+
+/* Smooth Scroll Cursor Placeholder */
+.custom-cursor {
+  @apply fixed top-0 left-0 w-4 h-4 bg-accent rounded-full pointer-events-none z-[9999] mix-blend-difference;
+  transform: translate(-50%, -50%);
+  display: none;
+}
+
+@media (pointer: fine) {
+  .custom-cursor {
+    display: block;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 40s linear infinite;
+}
+
+.section-divider {
+  @apply w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent;
+}
